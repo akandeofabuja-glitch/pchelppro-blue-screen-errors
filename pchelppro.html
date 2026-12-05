@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Screen Errors on Windows Computers: Causes, Tests and Fixes</title>
+<meta name="description" content="A calm guide to Windows blue screen errors: what the stop code means, five tests to find the cause, seven fixes, and when to stop and get help.">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; line-height: 1.65; color: #1c2430; background: #f7f8fa; }
+main { max-width: 760px; margin: 0 auto; padding: 28px 18px 48px; background: #ffffff; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 10px; color: #12233d; }
+h2 { font-size: 1.35rem; line-height: 1.35; margin: 34px 0 10px; color: #12233d; }
+h3 { font-size: 1.1rem; margin: 22px 0 8px; color: #12233d; }
+p { margin: 0 0 16px; }
+.byline { color: #5a6675; font-size: 0.95rem; margin-bottom: 24px; }
+a { color: #0b5cad; word-break: break-all; }
+.table-wrap { overflow-x: auto; margin: 0 0 18px; border: 1px solid #d9dee6; border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.95rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e3e7ed; vertical-align: top; }
+th { background: #eef3f8; }
+tr:last-child td { border-bottom: none; }
+ol, ul { margin: 0 0 16px; padding-left: 24px; }
+li { margin-bottom: 8px; }
+.callout { background: #eef3f8; border-left: 4px solid #0b5cad; padding: 14px 16px; border-radius: 0 8px 8px 0; margin: 0 0 18px; }
+.more-guides { background: #f2f4f7; border: 1px solid #d9dee6; border-radius: 8px; padding: 16px; margin-top: 34px; }
+.more-guides h2 { margin-top: 0; }
+@media (max-width: 600px) {
+  h1 { font-size: 1.55rem; }
+  main { padding: 22px 16px 40px; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Blue Screen Errors on Windows Computers: Causes, Tests and Fixes</h1>
+<p class="byline">By Michael Ford</p>
+
+<p>When a Windows computer suddenly fills the display with a blue crash screen and then restarts on its own, the moment can feel alarming, especially if you were in the middle of work and had not saved anything yet. The screen is not a random failure. It is Windows stopping itself because something serious has gone wrong, and the details shown on that screen are the best starting point for working out what happened next. This guide walks through those details in plain language, using the approach set out in the full guide at <a href="https://pchelppro.co.uk/blue-screen/">https://pchelppro.co.uk/blue-screen/</a>, and it stays with careful checks that an ordinary home user can follow without taking risks with data or hardware.</p>
+
+<h2>What the blue screen is trying to tell you</h2>
+<p>Windows uses this crash display when it meets a problem it cannot safely work around while it keeps running. Rather than carrying on and risking damage to open files, it halts, shows a short message, and then restarts the machine. People also call the same event by several other names, including a bug check, a stop code error, a kernel error and the shortened form BSOD. The exact shade of blue and the exact wording can change from one version of Windows to another, so do not worry if your screen looks a little different from a picture you have seen elsewhere.</p>
+<p>Two pieces of information on the screen matter more than anything else. The first is the stop code, which is usually shown in capital letters with underscores between the words. The second is the name of a module or file that was active when the crash happened, if one is shown at all. Together, those two clues narrow the search from every part of the computer down to a much smaller area, such as memory, a driver, or the drive that Windows starts from. A blue tint across an otherwise normal picture is a different matter altogether, and it points to a display or colour problem rather than this kind of crash.</p>
+<p>It helps to remember that one crash, on its own, does not prove that a part has failed. A single event can follow an update, a driver change, or a brief conflict between programs, and it may never happen again. The pattern is what counts. A crash that returns, especially with the same stop code each time, is telling you that something repeatable is going wrong and that the checks below are worth working through in order.</p>
+
+<h2>What to do in the first minute</h2>
+<p>Your first job is to capture the information before it disappears. Windows usually restarts by itself after a crash, so the screen may only be visible for a short time. If you can, take a photograph of the display with a phone, or write down the stop code and any module name exactly as it appears. Spelling matters here, because a single wrong letter can send you looking at the wrong problem later.</p>
+<p>Once the computer has restarted, let it settle and then install any waiting updates if you can do so safely. A crash that has happened only once generally needs nothing more than that, together with a note of the date and the code in case it comes back. If the same crash returns, do not keep restarting and hoping it will clear. Instead, use the code you recorded and work through the tests in the next sections, one at a time, so that you can tell which change made a difference.</p>
+<p>Before you change anything, think about your files. A crash does not by itself mean that documents have been lost, because Windows stops in order to protect data, but a failing drive can still put files at risk. If you have important documents, photos or work that exists in only one place, copying them to an external drive or to cloud storage is a sensible step before you start longer tests or repairs.</p>
+
+<h2>Six common causes, and how each one usually shows itself</h2>
+<p>Most blue screen crashes trace back to one of six broad causes. Knowing the usual sign for each one helps you choose the right test first, rather than trying fixes at random. The table below sets out those causes, the sign that often goes with each one, and the sensible first test.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Cause</th><th>Typical sign</th><th>First test</th></tr>
+</thead>
+<tbody>
+<tr><td>Faulty or incompatible driver</td><td>A module name in the message, or a crash after a driver update</td><td>Update, roll back or uninstall the driver</td></tr>
+<tr><td>Memory fault</td><td>Stop codes such as MEMORY_MANAGEMENT</td><td>Run the Windows Memory Diagnostic</td></tr>
+<tr><td>Damaged system files</td><td>Crashes with different stop codes</td><td>Repair the system files</td></tr>
+<tr><td>Failing drive</td><td>Crashes with slow reads or boot errors</td><td>Check the drive health</td></tr>
+<tr><td>Overheating or a power fault</td><td>Crashes under load</td><td>Check the temperatures and the power supply</td></tr>
+<tr><td>New hardware or a recent update</td><td>A crash right after a change</td><td>Remove the hardware or the update</td></tr>
+</tbody>
+</table>
+</div>
+<p>A driver is the software that lets Windows talk to a piece of hardware, such as a graphics card, a network adapter or a printer. If that software is faulty, out of date, or written for a different version of Windows, it can send Windows into a state it cannot recover from. That is why a crash that starts straight after a driver update is such a useful clue, and why the module name on the screen can point directly at the driver involved.</p>
+<p>Memory faults behave differently. Memory holds the data Windows is working with at any moment, so a fault there can corrupt whatever happens to be passing through it, and the stop code can change from one crash to the next. Damaged system files can cause a similar shifting pattern, because different parts of Windows may trip over the same underlying damage. A failing drive, by contrast, often shows itself through slow reading, trouble starting up, or errors when files are opened. Heat and power problems tend to appear when the machine is working hard, such as during a game, a video task or a long update, and a crash that follows a new piece of hardware or a recent update is usually tied to that change until proven otherwise.</p>
+
+<h2>Five tests that identify the real cause</h2>
+<p>Run these five tests in the order given. Each one rules something out, and the result of one test often decides which fix to try next.</p>
+<ol>
+<li><strong>Read the stop code and the module name on the screen.</strong> Keep the photograph or note you made in the first minute close at hand. Without that code, every later step is guesswork, and with it, you can compare one crash with the next and see whether the same fault is repeating.</li>
+<li><strong>Look for critical errors in the System log of Event Viewer at the time of the crash.</strong> Event Viewer keeps a dated record of serious Windows events, and the entries from the minutes around a crash can confirm when it happened and what Windows recorded alongside it. This is the record Microsoft Support points readers towards, and it is worth checking before you change drivers or settings.</li>
+<li><strong>Check Device Manager for devices with a warning icon.</strong> A warning mark beside a device suggests that Windows is having trouble with it, whether because its driver is missing, damaged or in conflict with something else. Make a note of any device that shows such a mark, because it may be the same device named on the crash screen.</li>
+<li><strong>Run the Windows Memory Diagnostic to exclude a memory fault.</strong> This is the built-in memory check listed by Microsoft Learn for stop errors, and it restarts the computer to test the memory while Windows is not running. Let it finish rather than interrupting it, and note the result when the machine returns to the desktop.</li>
+<li><strong>Start Safe Mode and check whether the crash stops.</strong> Safe Mode starts Windows with a reduced set of drivers and startup programs. If the crash stops in Safe Mode, the fault is likely to sit with a driver or a startup program that Safe Mode leaves out. If the crash continues in Safe Mode, the fault is more likely to sit with hardware or with damaged system files, because those remain in play even in that reduced state.</li>
+</ol>
+<p>That last distinction is one of the most useful results in the whole process. It does not name the faulty part by itself, but it tells you whether to spend your time on software and drivers or on hardware and system repair, and that saves a great deal of wasted effort. Keep a short written record as you go: the code, the date, what you tested, and what happened. If the problem later needs professional help, that record will save time and make a clear diagnosis much more likely.</p>
+
+<h2>Which stop code do you have?</h2>
+<p>The stop code names the area of the fault, even though it does not always name the exact part. Three codes are a good place to start, because they appear often and each one points towards a different first test. A fuller list, with the first test for each code, is given in the dedicated stop code guide at <a href="https://pchelppro.co.uk/stop-codes/">https://pchelppro.co.uk/stop-codes/</a>, and it is worth reading alongside this page once you know which code your own machine is showing.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Stop code</th><th>Area it points to</th><th>First test</th></tr>
+</thead>
+<tbody>
+<tr><td>MEMORY_MANAGEMENT</td><td>Memory</td><td>Run the Windows Memory Diagnostic</td></tr>
+<tr><td>PAGE_FAULT_IN_NONPAGED_AREA</td><td>Memory or a driver</td><td>Update the named driver, then test the memory</td></tr>
+<tr><td>INACCESSIBLE_BOOT_DEVICE</td><td>The boot drive or the boot path</td><td>Check the drive in the BIOS and run Startup Repair</td></tr>
+</tbody>
+</table>
+</div>
+<p>MEMORY_MANAGEMENT points towards memory, so the memory check is the natural first step when you see it. PAGE_FAULT_IN_NONPAGED_AREA can point to memory or to a driver, so the sensible order is to update the driver named on the screen first, and then test the memory if the crash returns. INACCESSIBLE_BOOT_DEVICE points towards the drive Windows starts from, or the path it uses to reach it, so checking the drive in the BIOS and running Startup Repair are the first steps for that code. Microsoft Support lists the first two of these codes as examples, and the area each code points to comes from common troubleshooting practice, so it is worth confirming the detail in the Microsoft bug check reference before you act on a code you have not seen before.</p>
+<p>Do not be discouraged if your code is not one of these three. The principle stays the same: write the code down exactly, look it up in a trusted list, and follow the first test for that code before moving on to broader fixes. Chasing every possible cause at once makes it hard to tell which change helped, while a single code, followed carefully, usually narrows the work to one or two sensible steps.</p>
+
+<h2>Seven fixes that work for most crashes</h2>
+<p>Apply these seven fixes in order, as Microsoft Support lists the main steps. Work through them one at a time, and check whether the crash returns after each change before you move on to the next one.</p>
+<ol>
+<li><strong>Remove hardware that was added before the first crash.</strong> If a new part went in just before the trouble started, take it out again and see whether the machine settles. This simple reversal often settles the question at once, because it removes the most recent change from the picture.</li>
+<li><strong>Start Safe Mode.</strong> Safe Mode gives you a stable place to work from while you carry out the next steps. It also gives you the diagnostic result described above, so it is worth using even when the machine seems to be behaving for the moment.</li>
+<li><strong>Open Device Manager, right-click the device and select Update driver.</strong> Work on the device that matches the module name or the warning icon you found earlier. If the update does not help, disable or uninstall the device and let Windows handle it afresh, rather than trying several driver versions in quick succession.</li>
+<li><strong>Install the latest Windows updates.</strong> Updates can include fixes for known crash causes, as well as newer drivers supplied through Windows itself. Let the update finish fully and restart the machine when asked, then watch for the crash over the next day or two.</li>
+<li><strong>Repair the system files with SFC and DISM.</strong> These are the built-in tools for checking Windows system files and repairing damage in them. They are the right step when crashes keep appearing with different stop codes, because that shifting pattern often points to damaged files rather than a single faulty driver.</li>
+<li><strong>Restore Windows with a restore point or another recovery option.</strong> A restore point takes Windows back to a state from before the trouble began, without the need to rebuild the whole machine. It is most useful when you can point to a date when everything was working well, and when the crash started soon after a change on or after that date.</li>
+<li><strong>Replace the part that fails its test, such as a memory module or a drive.</strong> This is the last step, not the first. Only replace a part when a test has pointed at it, and keep the written diagnosis with the machine so that any later work starts from evidence rather than from a guess.</li>
+</ol>
+<p>It is tempting to jump straight to the last fix, especially when a crash keeps interrupting work, but the earlier steps cost nothing and often solve the problem without any new hardware. A driver update, a Windows update, or a repair of system files can each end a run of crashes that looked, at first, like a failing machine. Patience here is not wasted time; it is the difference between replacing a part that was never faulty and fixing the real cause.</p>
+
+<h2>How do you test failing RAM?</h2>
+<p>Failing memory, often called RAM, causes crashes with stop codes such as MEMORY_MANAGEMENT. The first step is to run the Windows Memory Diagnostic, which Microsoft Learn lists for stop errors, and let the computer restart so the test can run properly. Do not use the machine while the test is running, and allow it to complete and return its result.</p>
+<p>On a desktop computer, you can also reseat the memory modules, which means taking each module out carefully and fitting it back firmly into its slot, and then testing one module at a time. Testing one module at a time matters, because it shows whether the fault follows one particular module or appears with every module in place. Replace a module that fails the test, and keep the other modules as they were if they pass. On a laptop, the memory may be harder to reach or may be fixed in place, so do not force a cover or a clip that does not move easily; that is a point at which professional help is the safer choice.</p>
+
+<h2>How do you fix a blue screen at startup?</h2>
+<p>A blue screen at startup is harder to deal with than one that appears while you are working, because Windows stops before it reaches the desktop and you cannot open the usual settings or tools. In that case, use the recovery environment. Interrupt the startup two times to open it, then select Startup Settings and Safe Mode.</p>
+<p>Microsoft Learn gives 4 or F4 for plain Safe Mode and 5 or F5 for Safe Mode with Networking, so choose the plain option first unless you need a network connection to download a driver or an update. Once you are in Safe Mode, you can work through the same checks described above: look at Device Manager, update or remove the driver that changed most recently, install updates, and repair the system files. If Safe Mode itself crashes, that result is still useful, because it points more strongly towards hardware or damaged system files than towards an ordinary driver or startup program.</p>
+
+<h2>When is hardware to blame?</h2>
+<p>Hardware is to blame when a crash continues in Safe Mode, appears with different stop codes, or follows heat or load. The four usual parts are memory, the drive, the power supply and the cooling system. Memory and drive faults have already been covered above, while power and cooling faults tend to show themselves when the machine is under strain and then settle when it is idle and cool.</p>
+<p>Keep the vents clear of dust and make sure air can move freely around the machine, because blocked vents can let heat build up until Windows stops to protect itself. Do not open a power supply, and do not attempt electrical work inside a computer. Those are jobs for a qualified repairer, and opening a power supply carries risks that no home fix is worth. A crash that restarts the computer without showing a crash screen at all needs a different guide, because it follows a different pattern and calls for different checks.</p>
+
+<h2>Is a blue screen worth repairing?</h2>
+<p>A blue screen that comes from a driver, an update or damaged system files is a software fault, and the fixes above cost nothing beyond your time. A failing part, by contrast, needs a replacement, and that is where a decision is needed. Compare the repair quote with the price of a replacement computer and check the warranty, because a machine still under warranty may be repaired or replaced without the cost falling on you. Age, condition and how well the machine still meets your needs all matter in that comparison, and there is no single right answer for every computer. A clear written diagnosis, with the stop code and the test results, will help any repairer give you a fair quote rather than a guess.</p>
+
+<h2>How do you prevent blue screen errors?</h2>
+<p>Prevention is mostly a matter of four steady habits, and none of them needs special software or skill.</p>
+<ul>
+<li>Install Windows updates and drivers from the maker, rather than from unfamiliar download sites, so that the software you add is the version intended for your machine.</li>
+<li>Create a restore point before installing new drivers, so that you can step back cleanly if a new driver causes trouble.</li>
+<li>Keep the computer cool and the vents clear of dust, and give the machine room to breathe rather than pushing it against a wall or into a closed cupboard.</li>
+<li>Back up files to an external drive or cloud storage, so that even a serious drive fault does not leave you with a single copy of important work.</li>
+</ul>
+<p>Those four habits do not guarantee that a crash will never happen, because hardware can still wear out and software can still conflict, but they remove the most common triggers and they make recovery far easier when something does go wrong. A backup made before trouble starts is worth far more than any fix attempted after files are already at risk.</p>
+
+<h2>What do people also ask about blue screen errors?</h2>
+<h3>What causes a blue screen of death?</h3>
+<p>Microsoft Support traces these crashes to a piece of hardware, to the driver that controls it, or to software running on the machine. That short answer covers the whole range, from a single faulty driver to a failing part, which is why the stop code and the tests above matter so much: they turn a general cause into a specific one.</p>
+<h3>How do you fix a blue screen error on Windows 10 and Windows 11?</h3>
+<p>Begin in Safe Mode, then work on the driver involved, bring Windows up to date, and use a restore point if those steps have not settled the problem. Those four actions, in that order, cover the most common software causes on both versions of Windows, and they leave the hardware steps until the software ones have been tried properly.</p>
+<h3>Does a blue screen mean the computer is dead?</h3>
+<p>No, it does not, because Windows halts in this way to shield the information stored on the machine, and the usual trigger is a driver or a program rather than a ruined computer. A machine that restarts, reaches the desktop and works normally between crashes is very often repairable, and even a machine that crashes at startup can often be recovered through the recovery environment and Safe Mode.</p>
+<h3>Can a blue screen delete files?</h3>
+<p>Windows halts in this way to shield information from loss, as Microsoft Support explains, yet a drive that is itself failing can still endanger files. That is why a backup matters even when the crash itself has not damaged anything: the crash is a warning that something is wrong, and the drive behind it may not stay reliable for long.</p>
+
+<h2>What are the key points about blue screen errors?</h2>
+<p>Five ideas sum up the whole approach. First, treat the crash as Windows halting on purpose to protect itself, with hardware, a driver or software behind it. Second, note the stop code and any module name before the display clears. Third, use Safe Mode to tell a driver problem apart from a hardware problem. Fourth, work through driver updates, Windows updates and system-file repair in that sequence. Fifth, change only the part whose test has actually failed.</p>
+<p>If you keep those five rules in mind, a crash becomes a problem to work through rather than a mystery to fear. Write down what you see, test one thing at a time, and let the result of each test decide the next step.</p>
+
+<h2>When should you stop and get professional computer help?</h2>
+<p>Stop when the next step risks important data, requires electrical work, opens a power supply, changes firmware without a model-specific procedure, or the same fault returns after the documented tests. In those cases, get a written diagnosis and protect the storage device before authorising a reset or replacement. A good repairer will want to see your notes, including the stop code, the dates, and the tests you have already run, because those notes show what has been ruled out and where the remaining doubt lies. Do not authorise a reset or a replacement until you understand what will happen to your files and what the work will cost.</p>
+
+<div class="callout">
+<p><strong>A note on checking:</strong> The editorial check behind the original guide sets every Windows path, command and warning beside official Microsoft documentation and the matching support material from the computer maker. Where a step changes from one model to another, readers are pointed back to the exact manual for that model, and no hands-on lab result is claimed unless a page names the hardware used and what it showed. The documentation review date for the guide this page is based on was 6 November 2026.</p>
+</div>
+
+<div class="more-guides">
+<h2>More guides</h2>
+<p>More from PC Help Pro: our computer help guides on Read the Docs and GitBook.</p>
+</div>
+
+</main>
+</body>
+</html>
